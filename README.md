@@ -2,7 +2,11 @@
 
 # سند · SANAD AI
 
+**The AI-powered internal talent marketplace:** a stuck employee finds the colleague who can help, in seconds.
+
 **سوق المواهب الداخلي الذكي:** الموظف العالق في مهمة يلقى زميله القادر على حلها خلال ثوانٍ
+
+**[English](#english) · [العربية](#arabic)**
 
 ![Next.js](https://img.shields.io/badge/Next.js_15-000?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -17,13 +21,63 @@
 
 ---
 
-## 🎯 المشكلة
+## 📸 Screenshots · لقطات من المنصة
+
+| Workspace · مساحة العمل | Talent · سوق المواهب |
+|---|---|
+| <img src="docs/screenshots/workspace.jpg" width="430" /> | <img src="docs/screenshots/talent.jpg" width="430" /> |
+| **Analytics (HR) · لوحة التحليلات** | **Rewards · متجر المكافآت** |
+| <img src="docs/screenshots/analytics.jpg" width="430" /> | <img src="docs/screenshots/rewards.jpg" width="430" /> |
+
+<a name="english"></a>
+## 🇬🇧 English
+
+### 🎯 The problem
+- **Project bottlenecks:** a whole project stalls on a small task one employee is stuck on, while a colleague in another department could solve it in 20 minutes, and neither knows the other exists.
+- **Wasted budget:** companies hire expensive freelancers for tasks that could be solved in-house.
+- **Department silos:** employees focus on their own work with no incentive to help other teams.
+
+### 💡 The solution
+A platform that matches the stuck employee with the best-fit colleague, where AI handles much of the helping effort and a points-and-rewards system makes collaboration a daily habit.
+
+| Step | What happens |
+|---|---|
+| **1. Post the problem** | The employee describes the problem in their own words; AI rewrites it, identifies the required skills and estimates the time |
+| **2. Smart matching** | The system recommends the top 3 available colleagues based on skills, proficiency and current workload, and notifies them |
+| **3. AI-assisted help** | The helper gets a ready draft solution and works with the requester in a workspace with real-time chat, an AI assistant and file sharing |
+| **4. Handover & reward** | AI writes the handover summary, the requester rates the help, and the helper earns points redeemable for real perks |
+
+### ✨ Features
+- **Employees:** skills matrix (core and hidden skills) with proficiency, availability status 🟢🟡🔴, a bounty board of tasks matching your skills, real-time task workspace, points wallet, rewards store, monthly leaderboard and a printable impact report
+- **HR & managers:** analytics on the most-blocked departments, top collaborators and rare skills; estimated hours and money saved vs. freelancers; rewards catalog, redemption approvals, roles; a company invite code
+
+### ⚖️ Points logic
+All sensitive operations run inside the database as PostgreSQL functions, so nobody can tamper with points from the browser.
+- Task points: under 30 min = 50 · 30–60 min = 100 · over 1 hour = 200 · urgent ×1.5 · critical ×2 · 5-star rating = +20
+- **Give & take:** 3 help requests per month; every approved help earns an extra request, or you can spend 100 points
+- Rewards: points are deducted immediately and await HR approval; rejected requests are refunded automatically
+
+### 🏗️ Architecture
+Next.js 15 (React 19, Tailwind 4) with Server Actions and API routes calling the Gemini API; Supabase for PostgreSQL with Row Level Security (full multi-tenant isolation), RPC functions for points and matching, Auth (email or company invite code), Realtime (chat and notifications) and Storage (task files). AI is optional: if it fails, users can fill in tasks manually, and the code automatically falls back to another Gemini model if one is retired or overloaded.
+
+### 🚀 Run locally
+1. Create a [Supabase](https://supabase.com) project and run `supabase/migrations/0001_sanad_schema.sql` in the **SQL Editor**.
+2. Add `http://localhost:3000/**` to **Authentication → URL Configuration → Redirect URLs**.
+3. Create `.env.local` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `GEMINI_API_KEY`.
+4. Run `npm install` then `npm run dev`, and open `http://localhost:3000`. The first account in a company becomes its HR admin and shares the invite code from the Analytics page.
+
+---
+
+<a name="arabic"></a>
+## 🇸🇦 العربية
+
+### 🎯 المشكلة
 
 - **اختناق المشاريع:** مشروع كامل يتعطل بسبب مهمة صغيرة عالق فيها موظف، وفي قسم ثاني زميل يقدر يحلها في 20 دقيقة، بس ما يدرون عن بعض.
 - **هدر الميزانية:** الشركات تستعين بمستقلين من برا بتكلفة عالية لمهام ممكن تنحل داخلياً.
 - **عزلة الأقسام:** كل موظف يركز على مهامه، وما عنده دافع يساعد الأقسام الثانية.
 
-## 💡 الحل
+### 💡 الحل
 
 منصة تربط الموظف المتعثر بأنسب زميل، والذكاء الاصطناعي يختصر جزءاً كبيراً من جهد المساعدة، ونظام نقاط ومكافآت يخلي التعاون عادة يومية.
 
@@ -34,15 +88,7 @@
 | **3. المساعدة بالـ AI** | المتعاون يلقى مسودة حل جاهزة، ويشتغل مع صاحب المهمة في مساحة عمل فيها محادثة لحظية ومساعد ذكي ورفع ملفات |
 | **4. التسليم والمكافأة** | الـ AI يكتب ملخص التسليم، وصاحب المهمة يقيّم، والمتعاون يكسب نقاطاً يستبدلها بامتيازات حقيقية |
 
-## 📸 لقطات من المنصة
-
-| مساحة العمل | سوق المواهب |
-|---|---|
-| <img src="docs/screenshots/workspace.jpg" width="430" /> | <img src="docs/screenshots/talent.jpg" width="430" /> |
-| **لوحة التحليلات (HR)** | **متجر المكافآت** |
-| <img src="docs/screenshots/analytics.jpg" width="430" /> | <img src="docs/screenshots/rewards.jpg" width="430" /> |
-
-## ✨ المميزات
+### ✨ المميزات
 
 **للموظف**
 - بروفايل فيه مصفوفة مهارات (أساسية وخفية) ومستوى الإتقان، ومؤشر توفر 🟢🟡🔴
@@ -56,7 +102,7 @@
 - إدارة كتالوج المكافآت، والموافقة على طلبات الاستبدال، وصلاحيات الموظفين
 - رمز دعوة لكل شركة
 
-## ⚖️ منطق النقاط والتحفيز
+### ⚖️ منطق النقاط والتحفيز
 
 كل العمليات الحساسة تتم داخل قاعدة البيانات عبر دوال PostgreSQL، فما يقدر أي مستخدم يتلاعب بالنقاط من المتصفح.
 
@@ -68,7 +114,7 @@
 | أعطِ وخذ | 3 طلبات مساعدة شهرياً، وكل مساعدة معتمدة = طلب إضافي، أو تدفع 100 نقطة |
 | المكافآت | النقاط تنخصم فوراً وتنتظر موافقة الـ HR، وعند الرفض ترجع تلقائياً |
 
-## 🏗️ البنية التقنية
+### 🏗️ البنية التقنية
 
 ```
  المتصفح (Next.js 15 · React 19 · Tailwind 4)
@@ -89,7 +135,7 @@
 - **الذكاء الاصطناعي اختياري:** إذا تعطل الـ AI، المستخدم يقدر يعبي المهمة يدوياً والمنصة تكمل شغلها.
 - **مقاومة تقاعد النماذج:** الكود يجرب أكثر من نموذج Gemini بالترتيب إذا كان واحد منها متوقف أو مزدحم.
 
-## 🚀 التشغيل محلياً
+### 🚀 التشغيل محلياً
 
 **المتطلبات:** Node.js 18 أو أحدث، ومشروع Supabase، ومفتاح Gemini.
 
@@ -108,7 +154,7 @@
    ```
 5. افتح `http://localhost:3000`. أول حساب في أي شركة يصير مسؤول الموارد البشرية، ويعطي زملاءه رمز الدعوة من صفحة التحليلات.
 
-## 📁 هيكلية المشروع
+### 📁 هيكلية المشروع
 
 ```
 supabase/migrations/   الجداول + الصلاحيات + منطق النقاط والمطابقة
@@ -119,7 +165,7 @@ app/api/               نقاط اتصال الذكاء الاصطناعي وا�
 components/            المكونات المشتركة
 ```
 
-## 🗺️ الخطوات القادمة
+### 🗺️ الخطوات القادمة
 
 - [ ] إشعارات بالبريد وتكامل مع Slack / Microsoft Teams
 - [ ] الدخول الموحد (SSO) للشركات
@@ -130,6 +176,8 @@ components/            المكونات المشتركة
 ---
 
 <div align="center">
+
+Idea & development by **Raghad Bandar** · Built with AI assistance (Claude)
 
 فكرة وتطوير **رغد بندر** · بُني بمساعدة الذكاء الاصطناعي (Claude) · [GitHub](https://github.com/gpc1rr)
 
